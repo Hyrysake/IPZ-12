@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E‑Commerce MVP</title>
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; background:#f4f4f4; }
+    header { background:#111; color:#fff; padding:20px; display:flex; justify-content:space-between; align-items:center; }
+    nav a { color:white; margin:0 10px; text-decoration:none; font-weight:bold; }
+    .hero { background:#222; color:white; padding:60px 20px; text-align:center; }
+    .container { padding:20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:20px; }
+    .card { background:white; padding:15px; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.15); text-align:center; }
+    .card img { width:100%; border-radius:6px; }
+    .btn { background:black; color:white; padding:10px 15px; border-radius:6px; cursor:pointer; display:inline-block; margin-top:10px; }
+    #loginBox, #orderModal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); align-items:center; justify-content:center; }
+    .modal { background:white; padding:20px; width:90%; max-width:350px; border-radius:10px; }
+    input { width:100%; padding:10px; margin:10px 0; border-radius:6px; border:1px solid #ccc; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div><b>CashRegisterPro</b></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#catalog">Catalog</a>
+    <a href="#about">About</a>
+    <a href="#contacts">Contacts</a>
+    <a href="#" onclick="openLogin()">Login</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Professional Cash Register Equipment</h1>
+  <p>Your reliable partner in fiscal solutions</p>
+</section>
+
+<div class="container" id="catalog">
+  <h2>Catalog</h2>
+  <div class="grid" id="products"></div>
+</div>
+
+<div class="container" id="about">
+  <h2>About Us</h2>
+  <p>We provide high‑quality POS systems, fiscal printers, and retail automation solutions.</p>
+</div>
+
+<div class="container" id="contacts">
+  <h2>Contacts</h2>
+  <p>Email: info@cashregisterpro.com<br>Phone: +380 67 123 45 67</p>
+</div>
+
+<!-- Login Modal -->
+<div id="loginBox">
+  <div class="modal">
+    <h3>Login</h3>
+    <input id="loginUser" placeholder="Username">
+    <input id="loginPass" type="password" placeholder="Password">
+    <div class="btn" onclick="login()">Login</div>
+  </div>
+</div>
+
+<!-- Order Modal -->
+<div id="orderModal">
+  <div class="modal">
+    <h3>Order Product</h3>
+    <p id="orderName"></p>
+    <input placeholder="Your name">
+    <input placeholder="Phone">
+    <input placeholder="Email">
+    <textarea placeholder="Comment" style="width:100%;height:80px;margin:10px 0;"></textarea>
+    <div class="btn" onclick="closeOrder()">Send Order</div>
+  </div>
+</div>
+
+<script>
+// Demo product data
+const items = [
+  {name: "POS Terminal A1", img: "https://via.placeholder.com/300", price: "$299"},
+  {name: "Fiscal Printer F20", img: "https://via.placeholder.com/300", price: "$199"},
+  {name: "Barcode Scanner S3", img: "https://via.placeholder.com/300", price: "$49"},
+  {name: "Thermal Printer T90", img: "https://via.placeholder.com/300", price: "$129"},
+];
+
+// Render products
+const box = document.getElementById("products");
+items.forEach((p,i)=>{
+  box.innerHTML += `
+    <div class='card'>
+      <img src='${p.img}'>
+      <h3>${p.name}</h3>
+      <p>${p.price}</p>
+      <div class='btn' onclick='order(${i})'>Order</div>
+    </div>`;
+});
+
+// Login Modal
+function openLogin(){ document.getElementById("loginBox").style.display="flex"; }
+function closeLogin(){ document.getElementById("loginBox").style.display="none"; }
+function login(){
+  let u = loginUser.value;
+  let p = loginPass.value;
+  if(u==="admin" && p==="admin123"){
+    alert("Login successful!");
+    closeLogin();
+  } else {
+    alert("Incorrect login");
+  }
+}
+
+// Order Modal
+function order(i){
+  document.getElementById("orderName").innerText = "Product: " + items[i].name;
+  document.getElementById("orderModal").style.display="flex";
+}
+function closeOrder(){
+  alert("Order sent!");
+  document.getElementById("orderModal").style.display="none";
+}
+</script>
+
+</body>
+</html>
